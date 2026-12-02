@@ -9,11 +9,14 @@ authors = [
 requires-python = ">= 3.13"
 dependencies = [
     "attrs>=25.4.0",
+    "configupdater>=4.1.1",
     "dbrownell-common>=0.14.7",
+    "plumbum>=2.0.2",
     "pyyaml>=6.0.3",
     "requests>=2.32.3",
     "requests-oauth>=0.4.1",
     "requests-oauthlib>=2.0.0",
+    "rich>=14.3.1",
     "typer>=0.21.0",
 ]
 
@@ -21,11 +24,14 @@ dependencies = [
 dev = [
     "dbrownell-commitemojis>=0.3.0",
     "pre-commit>=4.2.0",
+    "pytest>=9.2.0",
+    "pytest-cov>=7.1.0",
     "ruff>=0.11.9",
 ]
 
 [tool.pytest.ini_options]
 addopts = "--verbose -vv --capture=no --cov=PersonalScripts --cov-fail-under=95.0"
+pythonpath = ["Scripts"]
 
 [tool.ruff]
 line-length = 110
