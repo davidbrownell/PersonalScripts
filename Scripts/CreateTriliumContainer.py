@@ -1,13 +1,11 @@
 # noqa: INP001
 import re
-import time
 
 from pathlib import Path
 from typing import Annotated
 
 import typer
 
-from configupdater import ConfigUpdater
 from dbrownell_Common.Streams.Capabilities import Capabilities
 from dbrownell_Common.Streams.DoneManager import DoneManager, Flags as DoneManagerFlags
 from plumbum import local
@@ -138,7 +136,7 @@ def EntryPoint(
                     "--name",
                     container_name,
                     "-p",
-                    f"127.0.0.1:{port}:{port}",
+                    f"127.0.0.1:{port}:8080",
                     "-v",
                     f"{local_data_dir}:/home/node/trilium-data",
                     image_name,
@@ -146,39 +144,6 @@ def EntryPoint(
 
             with create_dm.Nested(f"Starting '{container_name}' container...") as start_dm:
                 _RunDocker(start_dm, "start", container_name)
-
-            with create_dm.Nested("Updating 'config.ini'...") as config_dm:
-                # The file's existence doesn't guarantee Trilium has finished writing it; stopping the
-                # container ensures the read is complete and the update isn't overwritten.
-                with config_dm.Nested(f"Stopping '{container_name}' container...") as stop_dm:
-                    _RunDocker(stop_dm, "stop", container_name)
-
-                config_filename = local_data_dir / "config.ini"
-
-                # Trilium generates the file on first startup, so it may not exist yet
-                deadline = time.monotonic() + 60
-                while not config_filename.is_file():
-                    if time.monotonic() > deadline:
-                        config_dm.WriteError(f"'{config_filename}' was not created.\n")
-                        config_dm.ExitOnError()
-
-                    time.sleep(1)
-
-                updater = ConfigUpdater()
-                updater.read_string(config_filename.read_text(encoding="utf-8", newline=""))
-
-                if not updater.has_section("Network"):
-                    updater.add_section("Network")
-
-                network = updater["Network"]
-                existing_port = network.get("port")
-
-                if existing_port is None or existing_port.value != str(port):
-                    network["port"] = str(port)
-                    config_filename.write_text(str(updater), encoding="utf-8", newline="")
-
-                with config_dm.Nested(f"Starting '{container_name}' container...") as start_dm:
-                    _RunDocker(start_dm, "start", container_name)
 
             with create_dm.Nested(f"Configuring '{container_name}' to restart automatically...") as update_dm:
                 _RunDocker(update_dm, "update", "--restart", "unless-stopped", container_name)
