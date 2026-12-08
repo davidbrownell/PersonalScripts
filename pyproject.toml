@@ -9,7 +9,6 @@ authors = [
 requires-python = ">= 3.13"
 dependencies = [
     "attrs>=25.4.0",
-    "configupdater>=4.1.1",
     "dbrownell-common>=0.14.7",
     "plumbum>=2.0.2",
     "pyyaml>=6.0.3",

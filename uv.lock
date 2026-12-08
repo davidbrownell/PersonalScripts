@@ -92,15 +92,6 @@ wheels = [
 ]
 
 [[package]]
-name = "configupdater"
-version = "4.1.1"
-source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/2e/3f/3fe38cf9a61b306b497058cd1334e232d8f60fd5ae144350ffcbdff82b00/configupdater-4.1.1.tar.gz", hash = "sha256:5e56383fd05367f4204a9d46bf20b1bbb88b45257cb933938ff6f87bc17057e7", size = 145738, upload-time = "2026-11-02T13:36:02.338Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/db/43/27408ae0bd1728e08beda6f69861e0005948f6d4164439f3a8e98c31b1b0/configupdater-4.1.1-py3-none-any.whl", hash = "sha256:5c1b867ba3cf455b8bec20ff53b36f53f37e3a801cfe7b3373336b968c883059", size = 36888, upload-time = "2026-11-02T13:36:00.948Z" },
-]
-
-[[package]]
 name = "coverage"
 version = "7.18.0"
 source = { registry = "https://pypi.org/simple" }
@@ -377,7 +368,6 @@ version = "0.1.0"
 source = { virtual = "." }
 dependencies = [
     { name = "attrs" },
-    { name = "configupdater" },
     { name = "dbrownell-common" },
     { name = "plumbum" },
     { name = "pyyaml" },
@@ -400,7 +390,6 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "attrs", specifier = ">=25.4.0" },
-    { name = "configupdater", specifier = ">=4.1.1" },
     { name = "dbrownell-common", specifier = ">=0.14.7" },
     { name = "plumbum", specifier = ">=2.0.2" },
     { name = "pyyaml", specifier = ">=6.0.3" },
