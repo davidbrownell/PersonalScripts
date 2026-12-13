@@ -19,6 +19,14 @@
 | --- | --- |
 | `BackupOneDrive.py` | Archives pictures and videos from [OneDrive](https://https://onedrive.live.com/) to your local machine. |
 | `CreateSelfSignedCert.py` | Creates a self-signed SSL certificate. |
+| `CreateTriliumContainer.py` | Creates a [Trilium](https://github.com/TriliumNext/Trilium) docker container for a named instance. |
+| `DeduplicateFiles.py` | Finds (and optionally removes) duplicate files within a directory. |
+| `FindAgentVersions.py` | Finds `AGENTS.md` files within a directory and displays their versions. |
+| `FindCopierTargets.py` | Finds [copier](https://copier.readthedocs.io/) targets within a directory and displays their template origin and version. |
+| `FindPythonDependencyVersions.py` | Displays the version of a Python package in all `uv.lock` files found within repositories under a directory. |
+| `ProcessRippedCDs.py` | Archives and encodes `.wav` files produced when ripping CDs to `.7z` and `.flac` files. See [ProcessRippedCDs.md](docs/ProcessRippedCDs.md). |
+| `SubmitChanges.py` | Commits changes to files within one or more repositories and shepherds them to mainline via pull requests. |
+| `UvAudit.py` | Upgrades Python dependencies with security vulnerabilities reported by `uv audit` and shepherds the change to mainline via a pull request. |
 
 ### How to use PersonalScripts
 Run `uv sync`, run the scripts.
